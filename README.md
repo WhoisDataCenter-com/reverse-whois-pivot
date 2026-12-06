@@ -1,4 +1,4 @@
-# reverse-whois-pivot
+# Reverse WHOIS Pivot
 
 Start from one domain and find every other domain tied to it by the same **registrant email, name, company, phone or name server**. Domains linked through two or more of these are the strongest leads.
 
