@@ -87,6 +87,9 @@ def main():
     for pivot, value in pairs:
         endpoint, param, _ = PIVOTS[pivot]
         resp = call(endpoint, a.api_key, size=a.size, **{param: value})
+        if not resp:
+            print(f"{pivot}: {value!r} -> lookup failed, try again later")
+            continue
         items = resp.get("data") or []
         total = resp.get("total_count", len(items))
         print(f"{pivot}: {value!r} -> {total} domains")
