@@ -18,10 +18,10 @@ PRIVACY = ("redacted", "privacy", "proxy", "whoisguard", "withheld", "not disclo
 
 # pivot name -> (v4 endpoint, query parameter, WHOIS record fields that can hold the value)
 PIVOTS = {
-    "email":      ("email",   "email",   ["registrant_email", "admin_email", "tech_email"]),
+    "email":      ("email",   "email",   ["registrant_email", "administrative_email", "technical_email"]),
     "name":       ("name",    "name",    ["registrant_name"]),
     "company":    ("company", "company", ["registrant_company"]),
-    "phone":      ("phone",   "phone",   ["registrant_phone", "admin_phone", "tech_phone"]),
+    "phone":      ("phone",   "phone",   ["registrant_phone", "administrative_phone", "technical_phone"]),
     "nameserver": ("nameserver", "nameserver", ["name_server_1", "name_server_2"]),
 }
 
@@ -30,7 +30,7 @@ def call(path, api_key, **params):
     params["apiKey"] = api_key
     url = f"{BASE}/{path}?" + urllib.parse.urlencode(params)
     try:
-        with urllib.request.urlopen(url, timeout=60) as r:
+        with urllib.request.urlopen(url, timeout=150) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         print(f"  {path}: HTTP {e.code}", file=sys.stderr)
