@@ -8,6 +8,10 @@ Useful for infrastructure mapping, phishing-campaign clustering and brand-protec
 """
 import argparse, csv, json, os, sys, urllib.error, urllib.parse, urllib.request
 
+_opener = urllib.request.build_opener()
+_opener.addheaders = [("User-Agent", "wdc-reverse-whois-pivot/0.1")]
+urllib.request.install_opener(_opener)
+
 BASE = "https://api.whoisdatacenter.com/v4"
 PRIVACY = ("redacted", "privacy", "proxy", "whoisguard", "withheld", "not disclosed", "data protected",
            "domains by proxy", "contact privacy", "n/a", "none")
